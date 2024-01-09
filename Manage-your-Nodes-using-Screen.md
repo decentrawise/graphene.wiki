@@ -34,7 +34,7 @@ So, log in to your vps and then:
 
 `screen`
 
-You are now in a new terminal, navigate to your witness, start the witness by something like:
+You are now in a new terminal, navigate to your producer, start the producer by something like:
 
 `programs/network_node/network_node --data-dir data/my-blockprod --genesis-json genesis/my-genesis.json  --enable-stale-production -w \""1.6.0"\" \""1.6.1"\" \""1.6.2"\" \""1.6.3"\" \""1.6.4"\" --rpc-endpoint "localhost:8090"`
 

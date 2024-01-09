@@ -24,7 +24,7 @@ This allows you to control things such as:
 - The accounts that exist at genesis, their names and public keys
 - Assets and their initial distribution (including core asset)
 - The initial values of chain parameters
-- The account / signing keys of the `init` witnesses (or in fact any
+- The account / signing keys of the `init` producers (or in fact any
 account at all).
 
 The chain ID is a hash of the genesis state.  All transaction signatures
@@ -34,7 +34,7 @@ chains (unless one of them has exactly the same genesis file you do).
 
 For testing purposes, the `--dbg-init-key` option will allow you to
 quickly create a new chain against any genesis file, by replacing the
-witnesses' block production keys.
+producers' block production keys.
 
 Embedding genesis (optional)
 ----------------------------
@@ -62,8 +62,8 @@ into the `network_node` binary, and additionally copies the chain ID
 into the `cli_wallet` binary.  Embedded genesis allows the following
 simplifications to the subsequent instructions:
 
-- You need not specify the `genesis.json` file on the witness node
-command line, or in the witness node configuration file.
+- You need not specify the `genesis.json` file on the block producer node
+command line, or in the block producer node configuration file.
 
 - You need not specify the chain ID on the `cli_wallet` command line
 when starting a new wallet.
@@ -75,23 +75,23 @@ complication of the process for producing binaries.
 Creating data directory
 -----------------------
 
-We will a new data directory for our witness as follows:
+We will a new data directory for our producer as follows:
 
     programs/network_node/network_node --data-dir data/my-blockprod --genesis-json genesis/my-genesis.json --seed-nodes "[]"
 
 The `data/my-blockprod` directory does not exist, it will be created
-by the witness node.
+by the block producer node.
 
 Several messages will go to the console.  When you see messages like these:
 
-    3501235ms th_a       main.cpp:165                  main                 ] Started witness node on a chain with 0 blocks.
+    3501235ms th_a       main.cpp:165                  main                 ] Started block producer node on a chain with 0 blocks.
     3501235ms th_a       main.cpp:166                  main                 ] Chain ID is cf307110d029cb882d126bf0488dc4864772f68d9888d86b458d16e6c36aa74b
 
-the initialization is complete, and you can press Ctrl+C to quit the witness node.
+the initialization is complete, and you can press Ctrl+C to quit the block producer node.
 (Note:  Initialization will complete nearly instantaneously with the tiny
 example genesis, unless you added a ton of balances.)
 
-The reason for running the witness node:  It tells us the chain ID,
+The reason for running the block producer node:  It tells us the chain ID,
 and it initializes the `data/my-blockprod` directory.
 
 Starting block production
@@ -109,22 +109,22 @@ and set the following settings, uncommenting them if necessary:
 
     required-participation = 0
 
-    witness-id = "1.6.1"
-    witness-id = "1.6.2"
-    witness-id = "1.6.3"
-    witness-id = "1.6.4"
-    witness-id = "1.6.5"
-    witness-id = "1.6.6"
-    witness-id = "1.6.7"
-    witness-id = "1.6.8"
-    witness-id = "1.6.9"
-    witness-id = "1.6.10"
-    witness-id = "1.6.11"
+    producer-id = "1.6.1"
+    producer-id = "1.6.2"
+    producer-id = "1.6.3"
+    producer-id = "1.6.4"
+    producer-id = "1.6.5"
+    producer-id = "1.6.6"
+    producer-id = "1.6.7"
+    producer-id = "1.6.8"
+    producer-id = "1.6.9"
+    producer-id = "1.6.10"
+    producer-id = "1.6.11"
 
 This authorizes the `network_node` to produce blocks on behalf of the
-listed `witness-id`'s, and specifies the private key needed to sign
-those blocks.  Normally each witness would be on a different node, but
-for the purposes of this testnet, we will start out with all witnesses
+listed `producer-id`'s, and specifies the private key needed to sign
+those blocks.  Normally each producer would be on a different node, but
+for the purposes of this testnet, we will start out with all producers
 signing blocks on a single node.
 
 Now run `network_node` again:
@@ -139,7 +139,7 @@ on the command line as we will not normally need it (although it can
 also be specified in the config file).
 The empty `--seed-nodes` is added to avoid connecting to the default seed nodes hardcoded for production.
 
-Subsequent runs which connect to an existing witness node over the p2p
+Subsequent runs which connect to an existing block producer node over the p2p
 network, or which get blockchain state from an existing data directory,
 need not have the `--enable-stale-production` flag.
 
@@ -150,8 +150,8 @@ Each wallet is specifically associated with a single chain, specified
 by its chain ID.  This is to protect the user from e.g. unintentionally
 using a testnet wallet on the real chain.
 
-The chain ID is printed at witness node startup.  It can also be
-obtained by using the API to query a running witness node with the
+The chain ID is printed at block producer node startup.  It can also be
+obtained by using the API to query a running block producer node with the
 `get_chain_properties` API call:
 
     curl --data '{"jsonrpc": "2.0", "method": "get_chain_properties", "params": [], "id": 1}' http://127.0.0.1:11011/rpc && echo
@@ -162,7 +162,7 @@ Creating a wallet
 -----------------
 
 In order to create a wallet, you must specify a chain ID and server.
-With the witness node's default access control settings, a blank
+With the block producer node's default access control settings, a blank
 username and password will suffice:
 
     programs/cli_wallet/cli_wallet --wallet-file my-wallet.json --chain-id cf307110d029cb882d126bf0488dc4864772f68d9888d86b458d16e6c36aa74b --server-rpc-endpoint ws://127.0.0.1:11011 -u '' -p ''
@@ -210,7 +210,7 @@ We can now open a new wallet for `alpha` user:
 
     import_key alpha 5HuCDiMeESd86xrRvTbexLjkVg2BEoKrb7BAA5RLgXizkgV3shs
     upgrade_account alpha true
-    create_witness alpha "http://www.alpha" true
+    create_producer alpha "http://www.alpha" true
 
 The `get_private_key` command allows us to obtain the public key corresponding to the block signing key:
 

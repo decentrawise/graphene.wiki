@@ -26,14 +26,14 @@ Allows to run only the plugins you want.
 
 By default, if the plugin parameter is not present in the command line startup the node will start with the default plugins loaded, these are:
 
-- witness
+- producer
 - account_history
 - market_history
 
-You can launch a node only with the witness plugin activated like the following if you are after just validating blocks:
+You can launch a node only with the producer plugin activated like the following if you are after just validating blocks:
 
 `
-programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --plugins "witness"
+programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --plugins "producer"
 `
 
 ## --track-account

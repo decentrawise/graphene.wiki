@@ -1,11 +1,11 @@
-The following instructions covers the setup of a witness in Ubuntu 14.04 LTS (64-bit). The instructions are specific for the Test 5 release, but should be easily ported to other releases.
+The following instructions covers the setup of a producer in Ubuntu 14.04 LTS (64-bit). The instructions are specific for the Test 5 release, but should be easily ported to other releases.
 
 You can get latest version with chain id, genesis, and github tag here https://github.com/indieprotocol/indie-core/releases
 
 Note: Nodes might gone down as everyone is testing.
 
 ## Installation of dependencies
-Extracted from instructions here: https://github.com/indieprotocol/indie-core/wiki/building-on-ubuntu, but limited only for witness / cli build.
+Extracted from instructions here: https://github.com/indieprotocol/indie-core/wiki/building-on-ubuntu, but limited only for producer / cli build.
 
 If you already have done your installation move to next step
 
@@ -53,9 +53,9 @@ Update submodules and build make file
     make 
 
 
-## Setup witness / import balances
+## Setup producer / import balances
 
-_Navigate to the witness directory_
+_Navigate to the producer directory_
 
     cd ~/graphene/programs/network_node
 
@@ -69,18 +69,18 @@ _Start a new terminal screen_
 
      screen
 
-_Run the witness_
+_Run the producer node_
 **Current nodes for test 5 (replace for other tests)**
 
     ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"
 
 Note: 
--d parameter is for the directory you want the witness data to be stored
+-d parameter is for the directory you want the producer data to be stored
 -s is the node you want to connect
 
 If you have problems, you might need to put the whole path for the genesis
 
-    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json ~/graphene/programs/witness-node/oct-02-testnet-genesis.json -d test_net_5 -s "104.236.51.238:2001" 
+    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json ~/graphene/programs/network_node/oct-02-testnet-genesis.json -d test_net_5 -s "104.236.51.238:2001" 
 
 _Detach from screen_
 
@@ -102,29 +102,29 @@ _Run cli_
 Note:
 -w is your directory wallet
 
-_Setup witness_ 
+_Setup producer node_ 
 
 [How-to-Become-an-Active-Producer](https://github.com/indieprotocol/indie-core/wiki/How%20to%20Become%20an%20Active%20Producer)
 
 
-Remember to copy your keys, witness id
+Remember to copy your keys, producer id
 Note you need to wait for a maintenance period to be voted in
 
 _Exit_
 
-_Go back to your witness screen_
+_Go back to your producer screen_
 
   screen -r 
 
-_Exit your witness_
+_Exit your producer node_
 
     ctrl c
 
-_Restart with parameters to start block producing (block producing needs your witness id and private keys)_ **Current nodes for test 5 (replace for other tests)**
+_Restart with parameters to start block producing (block producing needs your producer id and private keys)_ **Current nodes for test 5 (replace for other tests)**
 
-    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"  --witness-id '"1.6.5156"' --private-key '["GPH6JhL..your.signing.key..bc5mWyCvERV3coy","5K..your.secret..a"]'
+    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"  --producer-id '"1.6.5156"' --private-key '["GPH6JhL..your.signing.key..bc5mWyCvERV3coy","5K..your.secret..a"]'
 
-_See your witness producing blocks and 
+_See your producer producing blocks and 
 you can Ctrl A Ctrl D to detach from screen._
 
 ## Tips
@@ -132,5 +132,5 @@ you can Ctrl A Ctrl D to detach from screen._
 If you end up in a fork, or your blockchain gets corrupted it takes a long time to replay blockchain.
 
 >When I am synced, I shutdown with C-c (it should shutdown in a clean way) and I copy the blockchain folder as       backup (if it shutdown without errors).
->Everytime my blockchain is corrupted, I remove the blockchain folder and I copy with the backup one and restart    the witness.
+>Everytime my blockchain is corrupted, I remove the blockchain folder and I copy with the backup one and restart    the producer.
 >Finally I backup the blockchain folder every day.

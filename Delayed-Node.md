@@ -16,10 +16,10 @@ seed-nodes = []
 plugins = delayed_node
 ```
 
-### 3. Fetch blocks from a trusted witness node via RPC
-  Start `network_node` with `--trusted-node="ip.address.of.the.witness.node:rpc-port"`, or configure it in `config.ini`:
+### 3. Fetch blocks from a trusted block producer node via RPC
+  Start `network_node` with `--trusted-node="ip.address.of.the.producer.node:rpc-port"`, or configure it in `config.ini`:
 ```
-trusted-node = ip.address.of.the.witness.node:rpc-port
+trusted-node = ip.address.of.the.producer.node:rpc-port
 ```
 
 ## Sample Configurations

@@ -163,7 +163,7 @@ Account porting gateways
 This can also be used for third-party "account porting gateways".  E.g. let's say we have `email` account and want to
 set up a way where anyone with an email address can claim the email address in Indie Protocol form.  So for example
 `email/user_at_example_dot_com` would be given to someone who proves they control `user@example.com`.  The holder of
-the `email` BTS account, and *not* core witnesses / validation, is responsible for checking this proof (which may
+the `email` BTS account, and *not* core producers / validation, is responsible for checking this proof (which may
 require arbitrary off-blockchain actions that cannot be validated in a non-decentralized way, like sending confirmation
 emails).  The validation consists of signature checking ("user `email` confirmed pubkey `p` owns `email/user_at_example_dot_com`")
 combined with the `email` account's policy ("we require successful response to registration mail before giving out names")
@@ -190,7 +190,7 @@ There needs to be an "I lost my email address and private keys" button which all
 However, the underlying account should still exist, it just needs to be unlinked from the name (this way if `user` later finds
 their private keys, they still have access to funds).  The name should be unable to be reassigned until a long enough delay which
 at least allows transactions with TaPoS before the revocation block become invalid (otherwise if Alice sends to `user_at_example_dot_com`
-and Eve controls `email` and a single witness, Eve can have her witness censor Alice's tx inclusion in the block, instead including a tx
+and Eve controls `email` and a single producer, Eve can have her producer censor Alice's tx inclusion in the block, instead including a tx
 assigning `email/user_at_example_dot_com` to herself, and taking the funds when the tx appears in a later block).
 
 NB, this attack may be more difficult in practice, because clients do lookup of name-to-account-ID mapping locally.  It still makes sense

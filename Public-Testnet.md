@@ -27,23 +27,23 @@ Starting the network
 Create data dir:
     programs/network_node/network_node --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
 
-Display witness keys and ID's for copy-pasting:
+Display producer keys and ID's for copy-pasting:
     programs/genesis_util/get_dev_key "$PREFIX" wit-block-signing-0:101 | python3 -c 'import json; import sys; print("\n".join("""private-key = ["{public_key}", "{private_key}"]""".format(**d) for d in json.load(sys.stdin)))' | sh -c 'cat >> data/gnew/config.ini'
-    python3 -c 'print("\n".join("witness-id = \"1.6.{}\"".format(i) for i in range(1, 102)))' | sh -c 'cat >> data/gnew/config.ini'
+    python3 -c 'print("\n".join("producer-id = \"1.6.{}\"".format(i) for i in range(1, 102)))' | sh -c 'cat >> data/gnew/config.ini'
 
 Also set p2p and rpc endpoints.
 
 NB you have to go into config.ini and move them around to the main section, it does not play nicely with appending because of sections.
 
-Witness node startup
---------------------
+Producer node startup
+---------------------
 
 We need to blow away the previous blockchain so we can rewrite the genesis timestamp:
 
     rm -Rf data/gnew/blockchain
 
 Open up a new file in a text editor to take some notes.
-Run the witness node like this:
+Run the block producer node like this:
 
     programs/network_node/network_node --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
 

@@ -1,19 +1,19 @@
 This document serves as an introduction on how to become an actively block
-producing witness in in a Indie Protocol network. Please note that there
+producing producer in in a Indie Protocol network. Please note that there
 currently is no public testnet available, hence, this howto will fail at the
 last few steps. However, we feel that we should inform interested parties about
-how to prepare their machines for participation as witness as soon as possible.
+how to prepare their machines for participation as producer as soon as possible.
 
 We will have to import an existing account from the Indie Protocol 0.9 network and
-add some initial funds for the witness registration fee. After that, we will
-create, configure and run a witness node.
+add some initial funds for the producer registration fee. After that, we will
+create, configure and run a block producer node.
 
 ## Preparations in Indie Protocol 0.9 network
 
 ### Extracting an account from Indie Protocol 0.9
 To create a new account, you will need to start with an existing account with
 some of the BTS asset that will pay the transaction fee registering your new
-witness. Get your `<wif>` key from Indie Protocol 0.9 via
+producer. Get your `<wif>` key from Indie Protocol 0.9 via
 
     >>> wallet_dump_account_private_key <accountname> "owner_key"
     "5....."  # the <owner wif key>
@@ -26,7 +26,7 @@ Balances were associated with public keys, and an account could have hundreds of
 public keys with balances (or, conversely, public keys with balances could exist
 without any account associated with them). 
 
-In order to get a witness registered we need to import approximately $120 worth of
+In order to get a producer registered we need to import approximately $120 worth of
 BTS into the Indie Protocol client later.
 
 #### Manually extracting private keys (most secure way)
@@ -83,7 +83,7 @@ connection to your Indie Protocol daemon.
     config.wallet = "default"
         [...]
 
-If you don't know what to do with these, you certainly shouldn't run a witness
+If you don't know what to do with these, you certainly shouldn't run a producer
 just now. Instead, read about [RPC and the
 API](https://github.com/indieprotocol/indie-core/wiki) of Indie Protocol.
 If you set up everything correctly, you may just run the python script and get
@@ -104,22 +104,22 @@ balance:
 
 
 You will only need BTS balances and the one of your account owner keys in order
-to become a witness.
+to become a producer.
 
 ## Indie Protocol network (or Graphene testnet)
 
 We now have everything prepared to
 
 * import an existing account into the testnet
-* redeem funds to register a witness in the testnet
+* redeem funds to register a producer in the testnet
 
 and we will now continue with the following steps:
 
 * create a wallet for the testnet
 * import an account and funds
 * upgrade our account to a lifetime member
-* register a new witness
-* upvote the witness with our funds
+* register a new producer
+* upvote the producer with our funds
 * sign blocks
 
 From this point on, we will no longer require interaction with Indie Protocol 0.9.
@@ -130,8 +130,8 @@ For the testnet we need to download the proper genesis block. Eventually, the
 genesis block will be part of the client so that this step will not be required
 for the real network later. The genesis block can be downloaded (here)[https://drive.google.com/open?id=0B_GVo0GoC_v_S3lPOWlUbFJFWTQ].
 
-### Run the witness as a node in the network
-We first run the witness node without block production and connect it to the P2P
+### Run the producer as a node in the network
+We first run the block producer node without block production and connect it to the P2P
 network with the following command:
 
     $ programs/network_node/network_node -s 104.200.28.117:61705 --rpc-endpoint 127.0.0.1:8090 --genesis-json aug-14-test-genesis.json
@@ -139,7 +139,7 @@ network with the following command:
 The address `104.200.28.117` is one of the public seed nodes.
 
 ### Creating a wallet
-We now open up the cli_wallet and connect to our plain and stupid witness node:
+We now open up the cli_wallet and connect to our plain and stupid block producer node:
 
     $ programs/cli_wallet/cli_wallet -s ws://127.0.0.1:8090
 
@@ -177,30 +177,30 @@ method takes an array of keys.
 
 In case your account's owner key is different from its active key, make sure you import it into Indie Protocol as well.
 
-Since only lifetime members can become witnesses, you must first upgrade to a
+Since only lifetime members can become producers, you must first upgrade to a
 lifetime member. This step costs the lifetime-upgrade fee which will eventually
 cost about $100
 
     unlocked >>> upgrade_account <accountname> true
     [a transaction in json format]
 
-### Becoming a Witness
-To become a witness and be able to produce blocks, you first need to create a
-witness object that can be voted in.
+### Becoming a Block Producer
+To become a block producer and be able to produce blocks, you first need to create a
+producer object that can be voted in.
 
 Note: If you want to experiment with things that require voting, be aware that
 votes are only tallied once per day at the maintenance interval.
 `get_dynamic_global_properties` tells us when that will be in
 `next_maintenance_time`. Once the next maintenance interval passes, run
-`get_global_properties` again and you should see that your new witness has been
+`get_global_properties` again and you should see that your new producer has been
 voted in.  
 
-Before we get started, we can see the current list of witnesses voted in, which
-will simply be the ten default witnesses:
+Before we get started, we can see the current list of producers voted in, which
+will simply be the ten default producers:
 
     unlocked >>> get_global_properties
     ...
-      "active_witnesses": [
+      "active_producers": [
     "1.6.0",
     "1.6.1",
     "1.6.2",
@@ -214,7 +214,7 @@ will simply be the ten default witnesses:
       ],
     ...
 
-    unlocked >>> create_witness <accountname> "url-to-proposal" true
+    unlocked >>> create_producer <accountname> "url-to-proposal" true
     {
       "ref_block_num": 139,
       "ref_block_prefix": 3692461913,
@@ -225,7 +225,7 @@ will simply be the ten default witnesses:
           "amount": 0,
           "asset_id": "1.3.0"
         },
-        "witness_account": "1.2.16",
+        "producer_account": "1.2.16",
         "url": "url-to-proposal",
         "block_signing_key": "PUBLIC KEY",
         "initial_secret": "00000000000000000000000000000000000000000000000000000000"
@@ -237,13 +237,13 @@ will simply be the ten default witnesses:
       ]
     }
 
-Our witness is registered, but it can't produce blocks because nobody has voted
-it in.  You can see the current list of active witnesses with
+Our producer is registered, but it can't produce blocks because nobody has voted
+it in.  You can see the current list of active producers with
 `get_global_properties`:
 
     unlocked >>> get_global_properties
     {
-      "active_witnesses": [
+      "active_producers": [
     "1.6.0",
     "1.6.1",
     "1.6.2",
@@ -256,16 +256,16 @@ it in.  You can see the current list of active witnesses with
       ],
       ...
 
-Now, we should vote our witness in.  Vote all of the shares in both
-`<accountname>` and `nathan` in favor of your new witness.
+Now, we should vote our producer in.  Vote all of the shares in both
+`<accountname>` and `nathan` in favor of your new producer.
 
-    unlocked >>> vote_for_witness <accountname> <accountname> true true
+    unlocked >>> vote_for_producer <accountname> <accountname> true true
     [a transaction in json format]
 
 Now we wait until the next maintenance interval.
 
-Get the witness object using `get_witness` and take note of two things. The
-`id` is displayed in `get_global_properties` when the witness is voted in, and
+Get the producer object using `get_producer` and take note of two things. The
+`id` is displayed in `get_global_properties` when the producer is voted in, and
 we will need it on the `network_node` command line to produce blocks.  We'll
 also need the public `signing_key` so we can look up the correspoinding private
 key.
@@ -276,7 +276,7 @@ private-key pairs to find the private key.
 Warning: `dump_private_keys` will display your keys unencrypted on the
 terminal, don't do this with someone looking over your shoulder.
 
-    unlocked >>> get_witness <accountname>
+    unlocked >>> get_producer <accountname>
     {
       [...]
       "id": "1.6.10",
@@ -296,21 +296,21 @@ the private key for that signing key with:
       ]
     ]
 
-Now we need to start the witness, so shut down the wallet (ctrl-d),  and shut
-down the witness (ctrl-c).  Re-launch the witness, now mentioning the new
-witness 1.6.10 and its keypair:
+Now we need to start the producer, so shut down the wallet (ctrl-d),  and shut
+down the producer (ctrl-c).  Re-launch the producer, now mentioning the new
+producer 1.6.10 and its keypair:
 
-    ./network_node --rpc-endpoint=127.0.0.1:8090 --witness-id '"1.6.10"' --private-key '["GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8", "5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]' --genesis-json aug-14-test-genesis.json -s 104.200.28.117:61705
+    ./network_node --rpc-endpoint=127.0.0.1:8090 --producer-id '"1.6.10"' --private-key '["GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8", "5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]' --genesis-json aug-14-test-genesis.json -s 104.200.28.117:61705
 
 Alternatively, you can also add this line into yout config.ini:
 
-    witness-id = "1.6.10"
+    producer-id = "1.6.10"
     private-key = ["GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8","5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]
 
 Note: Make sure to use YOUR public/private keys instead of the once given above!
 
 If you monitor the output of the `network_node`, you should see it generate 
-blocks signed by your witness:
+blocks signed by your producer:
 
-    Witness 1.6.10 production slot has arrived; generating a block now...
+    Producer 1.6.10 production slot has arrived; generating a block now...
     Generated block #367 with timestamp 2015-07-05T20:46:30 at time 2015-07-05T20:46:30

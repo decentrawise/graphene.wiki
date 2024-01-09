@@ -104,7 +104,7 @@ Start node with elasticsearch plugins enabled with default options. Make sure ES
 
 ### Checking if is working
 
-By default you should see the following messages in the witness console while the node is loading:
+By default you should see the following messages in the producer console while the node is loading:
 
 ```
 ...

@@ -82,7 +82,7 @@ For a release,
    "testnet". Additional test-<i>version</i>s are tagged as needed.
    Additional pre-releases too.
 7. After sufficient testing, the release must be approved. In the case of a
-   hardfork release, witness approval is required.
+   hardfork release, producer approval is required.
 8. After approval, a *version* will be decided. If it is a hardfork release,
    the mainnet hardfork date is decided and set in the "release" branch.
 9. Bump docs sub-module which links to wiki in the "release" branch.
@@ -163,7 +163,7 @@ taken:
 3. The new "old-release" branch (with the fix) is merged into "master", and
    a *version* tag is created on "master".
    * A new Docker image will be built and pushed to Docker Hub automatically.
-4. Witnesses update to the new *version*, and production continues.
+4. Block Producers update to the new *version*, and production continues.
 5. A unit test is created on the original "old-release" (without the fix)
    that reproduces the problem.
 6. The two "old-release" branches (one with the fix and the other with the

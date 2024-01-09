@@ -16,7 +16,7 @@ unique *id*, an *type* and a *space* in the form:
 Some examples:
 
     1.2.15   # protocol space / account / id: 15
-    1.6.105  # protocol space / witness / id: 105
+    1.6.105  # protocol space / producer / id: 105
     1.14.7   # protocol space / worker / id: 7
 
     2.1.0    # implementation space / dynamic global properties
