@@ -1,4 +1,4 @@
-Note: this documents is a copy of the "Build" section of [README.md](https://github.com/indieprotocol/indie-core/blob/master/README.md#build), it may be stale, please check README.md for latest info.
+Note: this documents is a copy of the "Build" section of [README.md](https://github.com/decentrawise/graphene/blob/master/README.md#build), it may be stale, please check README.md for latest info.
 
 # Ubuntu (64-bit) Build and Install Instructions
 As of writing, we support building on Ubuntu 16.04, 18.04 and 20.04 LTS releases.
@@ -7,16 +7,16 @@ The following dependencies are recommended for a clean install on Ubuntu (64-bit
     sudo apt-get update
     sudo apt-get install autoconf cmake make automake libtool git libboost-all-dev libssl-dev g++ libcurl4-openssl-dev doxygen
 
-## Build Indie Protocol Core
+## Build Graphene Protocol
 
-    git clone https://github.com/indieprotocol/indie-core.git
-    cd indie-core
+    git clone https://github.com/decentrawise/graphene.git
+    cd graphene
     git submodule update --init --recursive
     cmake -DCMAKE_BUILD_TYPE=Release .
     make 
 
 ## Build Support Boost Version
-NOTE: Indie Protocol Core requires a Boost version in the range [1.58 - 1.74]. Newer versions may work, but have not been tested. If your system came pre-installed with a version of Boost that you do not wish to use, you may manually build your preferred version and use it with Indie Protocol by specifying it on the CMake command line. Example:
+NOTE: Graphene Protocol requires a Boost version in the range [1.58 - 1.83]. Newer versions may work, but have not been tested. If your system came pre-installed with a version of Boost that you do not wish to use, you may manually build your preferred version and use it with Graphene by specifying it on the CMake command line. Example:
 
     cmake -DBOOST_ROOT=/path/to/boost -DCMAKE_BUILD_TYPE=Release .
     make

@@ -1,7 +1,7 @@
-# Using Indie-core behind HaProxy
+# Using Graphene behind HaProxy
 
 This page explains how to use HaProxy as loadbalancer for
-indie-core.
+graphene.
 
 ## Global and defaults
 
@@ -74,7 +74,7 @@ and HTTP (80):
 ## Backend
 
 The backend is quite simple and merely points to a set of backend nodes
-each running a indie-core API on port `8090`.
+each running a graphene API on port `8090`.
 
 In our case, we also run a [healthchecker](https://github.com/blockchainbv/graphene-healthchecker)
 that tests the API and causes HAproxy to remove the backend

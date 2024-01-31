@@ -67,17 +67,17 @@ For a release,
 5. The "testnet" branch is tagged as test-<i>version</i>. A pre-release is
    created for that tag, with a link to the draft release notes.
    * Create binaries for Linux, macOS and Windows with
-     [indie-gitian](https://github.com/indieprotocol/indie-gitian) and
+     [graphene-gitian](https://github.com/decentrawise/graphene-gitian) and
      upload them to the pre-release page.
-     * Note 1: some license files are stored in indie-gitian. If any of
-       them changed, need to update the copy in indie-gitian.
-     * Note 2: we may like to update libraries in indie-gitian, E.G. OpenSSL,
+     * Note 1: some license files are stored in graphene-gitian. If any of
+       them changed, need to update the copy in graphene-gitian.
+     * Note 2: we may like to update libraries in graphene-gitian, E.G. OpenSSL,
        zlib and Curl may have new releases.
-     * Note 3: create a new branch in indie-gitian for each new release or
-       pre-release of indie-core.
+     * Note 3: create a new branch in graphene-gitian for each new release or
+       pre-release of graphene.
    * A Docker image should be built and pushed to Docker Hub automatically
      by Github Actions. Check it.
-     Link: https://hub.docker.com/r/indieprotocol/indie-core
+     Link: https://hub.docker.com/r/decentrawise/graphene
 6. Bugfixes for the release are created on the "release" branch and merged into
    "testnet". Additional test-<i>version</i>s are tagged as needed.
    Additional pre-releases too.
@@ -98,25 +98,25 @@ For a release,
     * Note 2: The project description on Docker Hub is not updated automatically.
       Edit it manually (copy and modify from README.md) if needed.
 13. Create binaries for Linux, macOS and Windows with
-    [indie-gitian](https://github.com/indieprotocol/indie-gitian).
-    * Note 1: some license files are stored in indie-gitian. If any of
-      them changed, need to update the copy in indie-gitian.
-    * Note 2: we may like to update libraries in indie-gitian, E.G. OpenSSL,
+    [graphene-gitian](https://github.com/decentrawise/graphene-gitian).
+    * Note 1: some license files are stored in graphene-gitian. If any of
+      them changed, need to update the copy in graphene-gitian.
+    * Note 2: we may like to update libraries in graphene-gitian, E.G. OpenSSL,
       zlib and Curl may have new releases.
-    * Note 3: create a new branch in indie-gitian for each new release or
-      pre-release of indie-core.
+    * Note 3: create a new branch in graphene-gitian for each new release or
+      pre-release of graphene.
 14. Create the release on Github by attaching the prepared release notes to the
     tag, attach the binaries and add checksums of the binaries in the release
     notes.
 15. Update online code documentation by using updated `Doxyfile` as config file
     in the `master` branch.
-    * Send pull request to https://github.com/indieprotocol/doxygen with
+    * Send pull request to https://github.com/decentrawise/graphene-docs with
       new content in html format.
       * Note: the HTML files are hosted on Github Pages, if there is a `CNAME`
          file in the target directory, need to keep it. 
       * Note: need to edit `index.html`, remove the "Build Status" CI badges.
-16. <del>Update date of last core [Indie Protocol releases page](
-    https://github.com/indieprotocol/indie-core/releases).</del>
+16. <del>Update date of last core [Graphene releases page](
+    https://github.com/decentrawise/graphene/releases).</del>
 17. The "release" branch is merged back into "develop" and "hardfork".
 18. The "release" branch is merged into "testnet". This will produce a merge
     conflict for the hardfork dates, which must be resolved without changing the

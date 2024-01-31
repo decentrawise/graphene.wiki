@@ -1,12 +1,12 @@
-## DRAFT -- Indie Protocol Coding Style / Guide
+## DRAFT -- Graphene Coding Style / Guide
 
 #### Standardization 
 
-This Cording Style Guide are specific to Indie-Core codebase. It will save time to the programmer and reviewer.
+This Cording Style Guide are specific to Graphene Protocol codebase. It will save time to the programmer and reviewer.
 
 #### Discussion
 
-- [Define coding style guidelines #1318](https://github.com/indieprotocol/indie-core/issues/1318)
+- [Define coding style guidelines #1318](https://github.com/decentrawise/graphene/issues/1318)
 - Additional Context (optional)
    - https://isocpp.org/wiki/faq/coding-standards
 
@@ -20,16 +20,16 @@ This Cording Style Guide are specific to Indie-Core codebase. It will save time 
 - Maximum line length: 118 (*That's what you can see on github without side-scrolling)
 - newline at the end of each file.
 - Avoid multiple empty new lines in code, in general 1 empty line is enough to separate blocks of code.
-- Long calls, definitions or declarations are recommended to use this style: [496c622](https://github.com/indieprotocol/indie-core/commit/496c6229e13bd511c2380f9c8d540e68bd65a65d)
+- Long calls, definitions or declarations are recommended to use this style: [496c622](https://github.com/decentrawise/graphene/commit/496c6229e13bd511c2380f9c8d540e68bd65a65d)
 - TBD spaces
 
 
 #### Discussion - *spaces* and *padding*
 
   - 3 spaces indentation
-    - [Comment](https://github.com/indieprotocol/indie-core/issues/1318#issuecomment-472376797)
-  - [4 spaces of indentation](https://github.com/indieprotocol/indie-core/issues/1318#issuecomment-468077506), and do away with padding the insides of parentheses.
-    - [Comment](https://github.com/indieprotocol/indie-core/issues/1318#issuecomment-472125824)
+    - [Comment](https://github.com/decentrawise/graphene/issues/1318#issuecomment-472376797)
+  - [4 spaces of indentation](https://github.com/decentrawise/graphene/issues/1318#issuecomment-468077506), and do away with padding the insides of parentheses.
+    - [Comment](https://github.com/decentrawise/graphene/issues/1318#issuecomment-472125824)
   - for function and method calls, there is *no* space between function name and opening parenthesis
   - for control statements there *is* a space between statement and opening parenthesis
 
@@ -48,7 +48,7 @@ This Cording Style Guide are specific to Indie-Core codebase. It will save time 
 
 
 ### Naming
-- Method names should be all lowercase with "_" as word separator: [#1271 (comment)](https://github.com/indieprotocol/indie-core/pull/1271#discussion_r224833813)
+- Method names should be all lowercase with "_" as word separator: [#1271 (comment)](https://github.com/decentrawise/graphene/pull/1271#discussion_r224833813)
 - 
 
 
@@ -56,8 +56,8 @@ This Cording Style Guide are specific to Indie-Core codebase. It will save time 
 
 ### Scoping
 - lambda expressions must capture variables explicitly if what you need is not too many.
-- In a huge refactoring please do it in small steps in individual commits that are easily verifiable. This makes the reviewer life a bit easier. - [From: #1413 (comment)](https://github.com/indieprotocol/indie-core/pull/1413#issuecomment-437932230)
-- Avoid global variables. From [#1324 (comment)](https://github.com/indieprotocol/indie-core/pull/1324#issuecomment-439715251)
+- In a huge refactoring please do it in small steps in individual commits that are easily verifiable. This makes the reviewer life a bit easier. - [From: #1413 (comment)](https://github.com/decentrawise/graphene/pull/1413#issuecomment-437932230)
+- Avoid global variables. From [#1324 (comment)](https://github.com/decentrawise/graphene/pull/1324#issuecomment-439715251)
 
 ### Classes
 - 
@@ -81,7 +81,7 @@ This Cording Style Guide are specific to Indie-Core codebase. It will save time 
 
 ### Pull Requests
 - Pull requests should add/modify/delete the minimum amount code possible to develop 1 and only 1 feature or concept.
-- Pull requests in indie protocol can only be made against 2 branches: `develop` if there is a non consensus related change or `hardfork` if it is modifying consensus.
+- Pull requests in graphene can only be made against 2 branches: `develop` if there is a non consensus related change or `hardfork` if it is modifying consensus.
 
 
 *************

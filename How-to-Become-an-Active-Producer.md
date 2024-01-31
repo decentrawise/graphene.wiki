@@ -1,33 +1,33 @@
 This document serves as an introduction on how to become an actively block
-producing producer in in a Indie Protocol network. Please note that there
+producing producer in in a Graphene network. Please note that there
 currently is no public testnet available, hence, this howto will fail at the
 last few steps. However, we feel that we should inform interested parties about
 how to prepare their machines for participation as producer as soon as possible.
 
-We will have to import an existing account from the Indie Protocol 0.9 network and
+We will have to import an existing account from the Graphene 0.9 network and
 add some initial funds for the producer registration fee. After that, we will
 create, configure and run a block producer node.
 
-## Preparations in Indie Protocol 0.9 network
+## Preparations in Graphene 0.9 network
 
-### Extracting an account from Indie Protocol 0.9
+### Extracting an account from Graphene 0.9
 To create a new account, you will need to start with an existing account with
 some of the BTS asset that will pay the transaction fee registering your new
-producer. Get your `<wif>` key from Indie Protocol 0.9 via
+producer. Get your `<wif>` key from Graphene 0.9 via
 
     >>> wallet_dump_account_private_key <accountname> "owner_key"
     "5....."  # the <owner wif key>
 
-### Extracting balances from Indie Protocol 0.9
+### Extracting balances from Graphene 0.9
 The key we have extracted previously only gives access to the registered name.
 Hence, none of the accounts in the genesis block have balances in them. In the
-first Indie Protocol network, accounts were less tightly coupled to balances.
+first Graphene network, accounts were less tightly coupled to balances.
 Balances were associated with public keys, and an account could have hundreds of
 public keys with balances (or, conversely, public keys with balances could exist
 without any account associated with them). 
 
 In order to get a producer registered we need to import approximately $120 worth of
-BTS into the Indie Protocol client later.
+BTS into the Graphene client later.
 
 #### Manually extracting private keys (most secure way)
 We can extract the required private keys that hold funds this way. First we get
@@ -61,7 +61,7 @@ Pick one or more address for BTS balances and dump the corresponding private key
     "5......." # the <balance wif key>
 
 Note: Make sure to secure these private keys, as they are unencrypted and give
-access to the funds in the Indie Protocol 0.9 network. You may loose your money if
+access to the funds in the Graphene 0.9 network. You may loose your money if
 you are not an secure computer!
 
 #### Scripted extraction with Python (requires code audit)
@@ -73,7 +73,7 @@ A Python script located at
 [github](https://github.com/xeroc/bitshares-pytools/blob/master/tools/getbalancekeys.py)
 may help you to retrieve private keys for your balances.
 You need to modify the first few lines of the script in order to get a
-connection to your Indie Protocol daemon.
+connection to your Graphene daemon.
 
     $ edit getbalancekeys.py
         [...]
@@ -85,7 +85,7 @@ connection to your Indie Protocol daemon.
 
 If you don't know what to do with these, you certainly shouldn't run a producer
 just now. Instead, read about [RPC and the
-API](https://github.com/indieprotocol/indie-core/wiki) of Indie Protocol.
+API](https://github.com/decentrawise/graphene/wiki) of Graphene.
 If you set up everything correctly, you may just run the python script and get
 the private keys associated to a given account name and the correspoinding
 balance:
@@ -106,7 +106,7 @@ balance:
 You will only need BTS balances and the one of your account owner keys in order
 to become a producer.
 
-## Indie Protocol network (or Graphene testnet)
+## Graphene network (or Graphene testnet)
 
 We now have everything prepared to
 
@@ -122,7 +122,7 @@ and we will now continue with the following steps:
 * upvote the producer with our funds
 * sign blocks
 
-From this point on, we will no longer require interaction with Indie Protocol 0.9.
+From this point on, we will no longer require interaction with Graphene 0.9.
 
 ### Download the genesis block (only for testnet)
 
@@ -156,7 +156,7 @@ Wallet creation is now done.
 
 ### Basic Account Management
 We can import the account name (owner key) and the balance containing keys into
-Indie Protocol:
+Graphene:
 
     unlocked >>> import_key <accountname> <owner wif key>
     true
@@ -175,7 +175,7 @@ Indie Protocol:
 Note: Make sure to put the []-brackets around the private key, since the import
 method takes an array of keys.  
 
-In case your account's owner key is different from its active key, make sure you import it into Indie Protocol as well.
+In case your account's owner key is different from its active key, make sure you import it into Graphene as well.
 
 Since only lifetime members can become producers, you must first upgrade to a
 lifetime member. This step costs the lifetime-upgrade fee which will eventually

@@ -1,11 +1,11 @@
 The following instructions covers the setup of a producer in Ubuntu 14.04 LTS (64-bit). The instructions are specific for the Test 5 release, but should be easily ported to other releases.
 
-You can get latest version with chain id, genesis, and github tag here https://github.com/indieprotocol/indie-core/releases
+You can get latest version with chain id, genesis, and github tag here https://github.com/decentrawise/graphene/releases
 
 Note: Nodes might gone down as everyone is testing.
 
 ## Installation of dependencies
-Extracted from instructions here: https://github.com/indieprotocol/indie-core/wiki/building-on-ubuntu, but limited only for producer / cli build.
+Extracted from instructions here: https://github.com/decentrawise/graphene/wiki/building-on-ubuntu, but limited only for producer / cli build.
 
 If you already have done your installation move to next step
 
@@ -39,7 +39,7 @@ Ensure your boost path is correct
 Check out and build
 
     cd ~
-    git clone https://github.com/indieprotocol/indie-core.git
+    git clone https://github.com/decentrawise/graphene.git
     cd graphene
 
 **Check out test 5 (specific to this chain) / or don't do anything to get latest**
@@ -62,7 +62,7 @@ _Navigate to the producer directory_
 _Download genesis_ 
 **Path specific for Test 5**
 
-     wget https://github.com/indieprotocol/indie-core/releases/download/test5/oct-02-testnet-genesis.json.zip
+     wget https://github.com/decentrawise/graphene/releases/download/test5/oct-02-testnet-genesis.json.zip
      unzip oct-02-testnet-genesis.json.zip
 
 _Start a new terminal screen_
@@ -88,7 +88,7 @@ _Detach from screen_
 
 _Extract your wif keys for user and balances_
 
-[How-to-Become-an-Active-Producer](https://github.com/indieprotocol/indie-core/wiki/How%20to%20Become%20an%20Active%20Producer)
+[How-to-Become-an-Active-Producer](https://github.com/decentrawise/graphene/wiki/How%20to%20Become%20an%20Active%20Producer)
 
 _Navigate to cli_wallet_
 
@@ -104,7 +104,7 @@ Note:
 
 _Setup producer node_ 
 
-[How-to-Become-an-Active-Producer](https://github.com/indieprotocol/indie-core/wiki/How%20to%20Become%20an%20Active%20Producer)
+[How-to-Become-an-Active-Producer](https://github.com/decentrawise/graphene/wiki/How%20to%20Become%20an%20Active%20Producer)
 
 
 Remember to copy your keys, producer id

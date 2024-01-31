@@ -1,4 +1,4 @@
-Indie-Core Build Instructions for macOS
+Graphene Protocol Build Instructions for macOS
 ===========================================
 
 1. Install XCode and its command line tools by following the instructions here: https://guide.macports.org/#installing.xcode. 
@@ -18,7 +18,7 @@ Indie-Core Build Instructions for macOS
    ```
 
    Note:
-   As mentioned elsewhere, Indie-Core depends on the third-party libraries "Boost" and "OpenSSL". These libraries need to be in certain version ranges. At the moment, Boost needs to be between 1.58 and 1.74. OpenSSL needs to be in the 1.0.x or 1.1.x range.
+   As mentioned elsewhere, Graphene Protocol depends on the third-party libraries "Boost" and "OpenSSL". These libraries need to be in certain version ranges. At the moment, Boost needs to be between 1.58 and 1.74. OpenSSL needs to be in the 1.0.x or 1.1.x range.
 
    * Boost:
      Install boost library of a supported version:
@@ -52,13 +52,13 @@ Indie-Core Build Instructions for macOS
    brew install google-perftools
    ```
 
-7. Clone the Indie-Core repository:
+7. Clone the Graphene Protocol repository:
    ```
-   git clone https://github.com/indieprotocol/indie-core.git
-   cd indie-core
+   git clone https://github.com/decentrawise/graphene.git
+   cd graphene
    ```
 
-8. Build Indie-Core:
+8. Build Graphene Protocol:
    ```
    git submodule update --init --recursive
    mkdir build && cd build

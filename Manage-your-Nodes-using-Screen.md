@@ -1,4 +1,4 @@
-When i started working in the indie-core one of the first problems i found after building a node was a proper way to run a node in the background.
+When i started working in the graphene one of the first problems i found after building a node was a proper way to run a node in the background.
 
 When a node is started, it needs to sync all the chain and this takes time, when the ssh connection between my pc and my server is lost then I need to start all over again.
 
@@ -50,7 +50,7 @@ Next day after logging in:
 
 will send you to the terminal with the running node.
 
-More cool stuff can be done with screen but these are the basics for using it with indie protocol nodes.
+More cool stuff can be done with screen but these are the basics for using it with graphene nodes.
 
 If you have several screens going on, the screen -r will not work for you, but follow the command suggestions and you will know how to gain control of each terminal again:
 

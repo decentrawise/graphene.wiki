@@ -1,7 +1,7 @@
 
 This page shows how the committee account can act using the proposed
 transaction system.  Specifically, as an example I'm using the
-creation of Indie Protocol proposal 1.10.21, a proposal to update a
+creation of Graphene proposal 1.10.21, a proposal to update a
 committee-controlled BitAsset to reduce `maximum_force_settlement_volume`
 for asset `CNY` from 2000 (20%) to 200 (2%).
 
@@ -55,7 +55,7 @@ number returned by `begin_builder_transaction` above.
 
 The `propose_builder_transaction` command is broken and deprecated.  You
 need to recompile with
-[this patch](https://github.com/indieprotocol/indie-core/commit/7a5c5c476d9762cbba1d745447191523ca5cd601)
+[this patch](https://github.com/decentrawise/graphene/commit/7a5c5c476d9762cbba1d745447191523ca5cd601)
 in order to use the new `propose_builder_transaction2` command which allows you to set the proposing account.
 
 Then set fees, sign and broadcast the transaction:

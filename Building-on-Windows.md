@@ -2,7 +2,7 @@ Windows development environment setup and build instructions
 ============================
 This document will help you build Bitshares Core from its source code, assuming only that you have a fresh installation of Windows.
 
-Note that compiling Indie Protocol Core is not required to use the software. Pre-built binaries are available [here](https://github.com/indieprotocol/indie-core/releases).
+Note that compiling Graphene Protocol is not required to use the software. Pre-built binaries are available [here](https://github.com/decentrawise/graphene/releases).
 
 #### Prerequisites ####
 * 64 bit windows operating system. Windows 10 was used for this document.
@@ -31,13 +31,13 @@ NASM is also used to build some pieces of OpenSSL. A direct link to the version 
 The installer seems to not add to the PATH environment variable. You should do this manually.
 
 ## OpenSSL ##
-OpenSSL, Boost, and libcurl are libraries compiled into the eventual Indie-Core application. The instructions from here on can be modified to fit your situation. The `VS2015 x64 Native Tools command prompt` was used as `Administrator` to run these commands.
+OpenSSL, Boost, and libcurl are libraries compiled into the eventual Graphene Protocol application. The instructions from here on can be modified to fit your situation. The `VS2015 x64 Native Tools command prompt` was used as `Administrator` to run these commands.
 
 Advice: To make life easier, you may wish to make a folder called "Development", where your compilation work can be kept. Within "Development", make a folder called "cpp" where you do everything c++ related. From there, you can type:
 
 ``git clone https://github.com/openssl/openssl``
 
-This will pull the latest source code for OpenSSL to your machine. Since I do not care to put experimental versions of libraries into Indie Protocol, I then get a more stable version and compile by typing the following commands:
+This will pull the latest source code for OpenSSL to your machine. Since I do not care to put experimental versions of libraries into Graphene, I then get a more stable version and compile by typing the following commands:
 
 ```
 cd openssl
@@ -86,11 +86,11 @@ cmake --build . --target install --config Release
 ### Bitshares Core ###
 Return once again to your C:\Development\cpp directory and type:
 ```
-git clone https://github.com/indieprotocol/indie-core
-cd indie-core
+git clone https://github.com/decentrawise/graphene
+cd graphene
 git submodule update --init --recursive
 cmake -G "Visual Studio 16 2019" -A x64 -DBOOST_ROOT=c:\Development\cpp\boost169 -DCURL_STATICLIB=ON -DCURL_LIBRARY="C:\Program Files\CURL\lib\libcurl_imp.lib" -DCURL_INCLUDE_DIR="C:\Program Files\CURL\include" -DOPENSSL_CONF_SOURCE="C:\Program Files\Common Files\SSL\openssl.cnf"
 cmake --build . --target install --config Release
 ```
-Upon success, you will have the applications compiled. You can find the application "network_node" at `c:\Development\cpp\indie-core\programs\network_node\network_node.exe`. The application "cli_wallet" can be found at `c:\Development\cpp\indie-core\programs\cli_wallet\cli_wallet.exe`.
+Upon success, you will have the applications compiled. You can find the application "network_node" at `c:\Development\cpp\graphene\programs\network_node\network_node.exe`. The application "cli_wallet" can be found at `c:\Development\cpp\graphene\programs\cli_wallet\cli_wallet.exe`.
 

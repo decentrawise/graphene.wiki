@@ -64,7 +64,7 @@ After elasticsearch is installed increase heap size depending in your RAM:
 
 ## Installation
 
-You need to have indie-core and its dependencies installed(https://github.com/indieprotocol/indie-core#getting-started).
+You need to have graphene and its dependencies installed(https://github.com/decentrawise/graphene#getting-started).
 
 In ubuntu 18.04 all the dependencies for elasticsearch database are installed by default. Just get the last version(or desired version) at:
 
@@ -86,11 +86,11 @@ Please note ES does not run as root, make a normal user account by and proceed a
 
 ## Running
 
-Clone the indie-core repo and install indie protocol binaries:
+Clone the graphene repo and install graphene binaries:
 
 ```
-git clone https://github.com/indieprotocol/indie-core
-cd indie-core
+git clone https://github.com/decentrawise/graphene
+cd graphene
 git checkout -t origin/develop
 git submodule update --init --recursive
 mkdir build && cd build
@@ -119,10 +119,10 @@ By default you should see the following messages in the producer console while t
 ...
 ```
 
-In a new window can check the total rows in the indie protocol index you have, the count number should be increasing as we sync:
+In a new window can check the total rows in the graphene index you have, the count number should be increasing as we sync:
 
 ```
-$ curl -X GET 'http://localhost:9200/indie-*/data/_count?pretty=true' -H 'Content-Type: application/json' -d '
+$ curl -X GET 'http://localhost:9200/graphene-*/data/_count?pretty=true' -H 'Content-Type: application/json' -d '
 {
     "query" : {
         "bool" : { "must" : [{"match_all": {}}] }
@@ -141,7 +141,7 @@ $ curl -X GET 'http://localhost:9200/indie-*/data/_count?pretty=true' -H 'Conten
 $ 
 ```
 
-Replace `indie-*` to `objects-*` to make sure you have items also in the objects indexes.
+Replace `graphene-*` to `objects-*` to make sure you have items also in the objects indexes.
 
 Note: If you see that you just have to wait to sync, you can execute this queries often to check progress, as long as the numbers are moving to the up side you are generally going fine.
 
@@ -154,7 +154,7 @@ yellow open objects-balance   TCWc24MDSPG2PwxTGSLbNQ 1 1  1760   0 256.1kb 256.1
 yellow open objects-asset     4TkUeOdwRnSeDUtqOs3B2g 1 1   457   0 171.5kb 171.5kb
 yellow open objects-account   Tv-7TI_rTLSMqrDEj3FGYw 1 1 95405 652  75.5mb  75.5mb
 yellow open objects-proposal  J5ok-YqNQyqW5psAxVARqQ 1 1     6   6  38.1kb  38.1kb
-yellow open indie-2023-10     IBDfO9wqR5qtmY5_g4f81Q 1 1 35000   0  18.5mb  18.5mb
+yellow open graphene-2023-10  IBDfO9wqR5qtmY5_g4f81Q 1 1 35000   0  18.5mb  18.5mb
 $ 
 ```
 
@@ -167,10 +167,10 @@ The ES plugin have the following parameters passed by command line or config fil
 - `elasticsearch-bulk-sync` - Number of bulk documents to index on a  synchronized chain, default: 100
 - `elasticsearch-visitor` - Use visitor to index additional data - almost deprecated and off by default.
 - `elasticsearch-basic-auth` - Username and password for a protected database,  default: empty
-- `elasticsearch-index-prefix` - Prefix for the indexes (indie-)
+- `elasticsearch-index-prefix` - Prefix for the indexes (graphene-)
 - `elasticsearch-operation-object` - Save operation as object. Very important feature to search inside operation fields, default: on
 - `elasticsearch-start-es-after-block` - Start doing ES job after block. An important maintenance option that will help if your node crash to restart the ES dumping only after the specifying block. By default this is 0 so all blocks will be saved but this is only to start from scratch.
-- `elasticsearch-operation-string` - Save operation as string. Needed to serve history api calls. This is turned off by default as default `elasticsearch-mode` is to only save. If enabled will allow indie-core api call `get_account_history` to use ES instead of internal storage limited database.
+- `elasticsearch-operation-string` - Save operation as string. Needed to serve history api calls. This is turned off by default as default `elasticsearch-mode` is to only save. If enabled will allow graphene api call `get_account_history` to use ES instead of internal storage limited database.
 - `elasticsearch-mode` - Mode of operation: only_save(0), only_query(1), all(2). Default: 0
 
 Options for the `es_objects` plugins are:

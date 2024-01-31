@@ -78,5 +78,5 @@ Running the wallet
 Embedding genesis (optional)
 ----------------------------
 
-See https://github.com/indieprotocol/indie-core/wiki/egenesis for instructions
+See https://github.com/decentrawise/graphene/wiki/egenesis for instructions
 embedding the new genesis file in binaries.

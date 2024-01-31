@@ -1,14 +1,14 @@
-In contrast to most cryptocurrency wallets, the Indie Protocol has a different
+In contrast to most cryptocurrency wallets, the Graphene has a different
 model to represent the blockchain, its transactions and accounts. This chapter
 wants to given an introduction to the concepts of *objects* as they are used by
-the Indie Protocol client. Furthermore, we will briefly introduce the API and
+the Graphene client. Furthermore, we will briefly introduce the API and
 show how to subscribe to object changes (such as new blocks or incoming
 deposits). Afterwards, we will show how exchange may monitor their accounts and
 credit incoming funds to their corresponding users.
 
 Objects
 -------
-On the Indie Protocol blockchains there are no addresses, but objects identified by a
+On the Graphene blockchains there are no addresses, but objects identified by a
 unique *id*, an *type* and a *space* in the form:
 
     space.type.id
@@ -28,11 +28,11 @@ Some examples:
     2.7.80    # implementation space / transactions / id: 80
     2.8.80    # implementation space / block-summary / id: 80
 
-Related source code: [this](https://github.com/indieprotocol/indie-core/blob/master/libraries/protocol/include/graphene/protocol/types.hpp) and [this](https://github.com/indieprotocol/indie-core/blob/master/libraries/chain/include/graphene/chain/types.hpp).
+Related source code: [this](https://github.com/decentrawise/graphene/blob/master/libraries/protocol/include/graphene/protocol/types.hpp) and [this](https://github.com/decentrawise/graphene/blob/master/libraries/chain/include/graphene/chain/types.hpp).
 
 Accounts
 --------
-The Indie Protocol blockchain users are required to register each account with a
+The Graphene blockchain users are required to register each account with a
 unique username and 3 public keys on the blockchain. The blockchain assigns an
 incremental user *id* and offers to resolve the name-to-id pair. For instance
 `1.2.15`.

@@ -1,4 +1,4 @@
-Threading in Indie Protocol Core
+Threading in Graphene Protocol
 ===========================
 
 *Work in progress*
@@ -6,13 +6,13 @@ Threading in Indie Protocol Core
 General Remarks
 ---------------
 
-Indie Protocol uses `boost::thread` for parallel execution. However, due to the single-threaded internal database, threads are used sparingly.
+Graphene uses `boost::thread` for parallel execution. However, due to the single-threaded internal database, threads are used sparingly.
 
-On top of `boost::thread`, Indie Protocol implements a kind of cooperative multitasking (using `boost::context`). I. e. a thread can have tasks queued for processing, and whenever a task either completes, is blocked in a mutex, or is waiting for a future, the thread switches to the next task in the queue (but see below).
+On top of `boost::thread`, Graphene implements a kind of cooperative multitasking (using `boost::context`). I. e. a thread can have tasks queued for processing, and whenever a task either completes, is blocked in a mutex, or is waiting for a future, the thread switches to the next task in the queue (but see below).
 
 Per default there are two main threads, a database thread and a P2P thread. In addition, several more threads are started for asynchronous IO operations (using `boost::asio`). These are available through `fc::default_io_service()`.
 
-With https://github.com/indieprotocol/indie-core/pull/1360 there will be another thread pool. It is mostly meant for parallel processing of computationally intensive things that do not otherwise interfere with each other. This pool is accessed using `fc::do_parallel()`.
+With https://github.com/decentrawise/graphene/pull/1360 there will be another thread pool. It is mostly meant for parallel processing of computationally intensive things that do not otherwise interfere with each other. This pool is accessed using `fc::do_parallel()`.
 
 P2P Thread
 ----------

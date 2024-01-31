@@ -1,12 +1,12 @@
-## [DRAFT] Indie Protocol Contribution Guidance Using GitHub
+## [DRAFT] Graphene Contribution Guidance Using GitHub
 
-This document, as a draft, intends to provide guidance and solicit feedback from Team Members and the Community. It does not intend to be a directive at this time. The goal is to explore, refine and finally define a collaboration framework using GitHub. Provided below are links to sample items for demonstration purposes. After reading the article, you are encouraged to apply the concepts introduced within the [Contribution Guide Project](https://github.com/indieprotocol/indie-core/projects/6) for further refinement. Please provide feedback by opening an Issue or commenting therein. Once the Core Team has refined their processes, this document will loose its [DRAFT] status and we apply the concepts throughout the Indie-Core repo.
+This document, as a draft, intends to provide guidance and solicit feedback from Team Members and the Community. It does not intend to be a directive at this time. The goal is to explore, refine and finally define a collaboration framework using GitHub. Provided below are links to sample items for demonstration purposes. After reading the article, you are encouraged to apply the concepts introduced within the [Contribution Guide Project](https://github.com/decentrawise/graphene/projects/6) for further refinement. Please provide feedback by opening an Issue or commenting therein. Once the Core Team has refined their processes, this document will loose its [DRAFT] status and we apply the concepts throughout the Graphene Protocol repo.
 
 ## TABLE OF CONTENTS
 
 ## INTRODUCTION
 
-Collaboration within open source projects is key to advancing their development and adoption. GitHub serves as the central repository for code and collaboration today and the intention is to continue using this transparent platform. GitHub provides a flexible platform upon which can craft our framework. Software developers are likely familiar with the concepts of Issues and Comments as provided by GitHub, but perhaps less so in extending them to represent User Stories or Tasks. Labels, Projects and Milestones are other concepts provided by GitHub which allow categorization, organization and prioritization both visually and functionally. These concepts are introduced below and demonstrated to apply them when contributing to the Indie-Core repository.
+Collaboration within open source projects is key to advancing their development and adoption. GitHub serves as the central repository for code and collaboration today and the intention is to continue using this transparent platform. GitHub provides a flexible platform upon which can craft our framework. Software developers are likely familiar with the concepts of Issues and Comments as provided by GitHub, but perhaps less so in extending them to represent User Stories or Tasks. Labels, Projects and Milestones are other concepts provided by GitHub which allow categorization, organization and prioritization both visually and functionally. These concepts are introduced below and demonstrated to apply them when contributing to the Graphene Protocol repository.
 
 ## CONCEPTS
 
@@ -16,11 +16,11 @@ For the benefit of a reader unfamiliar with the GitHub platform, the concepts be
 
 Agile software development is is an umbrella term for a set of methods and practices based on the values and principles expressed in the [Agile Manifesto](http://agilemanifesto.org/). Solutions evolve through collaboration between self-organizing, cross-functional teams utilizing the appropriate practices for their context.
 
-Please note: The Indie Protocol Core Team intends to adopt agile principals where appropriate, but not be strictly held to them. 
+Please note: The DecentraWise Team intends to adopt agile principals where appropriate, but not be strictly held to them. 
 
 - GitHub Repository
 
-GitHub is a software platform for teams to organize their efforts. This is the highest level concept discussed herein. The reader finds themselves within the `Indie-Core` repository. The concepts offered and their application are intended to be limited to this repository only.
+GitHub is a software platform for teams to organize their efforts. This is the highest level concept discussed herein. The reader finds themselves within the `Graphene Protocol` repository. The concepts offered and their application are intended to be limited to this repository only.
 
 - Issues
 

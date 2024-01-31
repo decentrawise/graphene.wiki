@@ -1,4 +1,4 @@
-Note: this documentation is probably outdated, please check https://github.com/indieprotocol/indie-core#using-the-api .
+Note: this documentation is probably outdated, please check https://github.com/decentrawise/graphene#using-the-api .
 ### Node API
 
 The `network_node` software provides several different API's, known as *node API*.
@@ -29,11 +29,11 @@ When using an HTTP client, the API ID can be replaced by the API name, E.G.
     $ curl --data '{"jsonrpc": "2.0", "method": "call", "params": ["database", "get_accounts", [["1.2.0"]]], "id": 1}' http://127.0.0.1:8090/
 
 The definition of all node API's is available in the source code files including
-[database_api.hpp](https://github.com/indieprotocol/indie-core/blob/master/libraries/app/include/graphene/app/database_api.hpp)
-and [api.hpp](https://github.com/indieprotocol/indie-core/blob/master/libraries/app/include/graphene/app/api.hpp).
+[database_api.hpp](https://github.com/decentrawise/graphene/blob/master/libraries/app/include/graphene/app/database_api.hpp)
+and [api.hpp](https://github.com/decentrawise/graphene/blob/master/libraries/app/include/graphene/app/api.hpp).
 Corresponding documentation can be found in Doxygen:
-* [database API](https://indieprotocol.github.io/doxygen/classgraphene_1_1app_1_1database__api.html)
-* [other API's](https://indieprotocol.github.io/doxygen/namespacegraphene_1_1app.html)
+* [database API](https://decentrawise.github.io/graphene-docs/classgraphene_1_1app_1_1database__api.html)
+* [other API's](https://decentrawise.github.io/graphene-docs/namespacegraphene_1_1app.html)
 
 
 ### Wallet API
@@ -87,7 +87,7 @@ necessary to use the node:
     }
 
 Passwords are stored in `base64` as salted `sha256` hashes.  A simple Python script,
-[`saltpass.py`](https://github.com/indieprotocol/indie-core/blob/master/programs/network_node/saltpass.py)
+[`saltpass.py`](https://github.com/decentrawise/graphene/blob/master/programs/network_node/saltpass.py)
 is avaliable to obtain hash and salt values from a password.
 A single asterisk `"*"` may be specified as username or password hash to accept any value.
 
@@ -104,5 +104,5 @@ The restricted API's are accessible via HTTP too using *basic access authenticat
     $ curl --data '{"jsonrpc": "2.0", "method": "call", "params": ["network_node", "add_node", ["127.0.0.1:9090"]], "id": 1}' http://bytemaster:supersecret@127.0.0.1:8090/
 
 Our `doxygen` documentation contains the most up-to-date information
-about API's for the [node](https://indieprotocol.github.io/doxygen/namespacegraphene_1_1app.html) and the
-[wallet](https://indieprotocol.github.io/doxygen/classgraphene_1_1wallet_1_1wallet__api.html).
+about API's for the [node](https://decentrawise.github.io/graphene-docs/namespacegraphene_1_1app.html) and the
+[wallet](https://decentrawise.github.io/graphene-docs/classgraphene_1_1wallet_1_1wallet__api.html).

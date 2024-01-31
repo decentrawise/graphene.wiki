@@ -17,7 +17,7 @@ with
 
 The embedded data can be accessed by functions in `egenesis.hpp`.
 
-Note, if your `genesis.json` contains newlines, you should be aware there are [newline translation issues](https://github.com/indieprotocol/indie-core/issues/545) and should keep in mind this advice:
+Note, if your `genesis.json` contains newlines, you should be aware there are [newline translation issues](https://github.com/decentrawise/graphene/issues/545) and should keep in mind this advice:
 
 - If you're creating a new chain, run your genesis file through `canonical_format.py` before publishing it.  It should get rid of line translation issues and has the added benefit of making the file smaller.
 - If you're creating a new chain, and you want to show a pretty genesis file with newlines and whitespace in your Github, you can create the ugly file by running `canonical_format.py` as part of the build process by editing `CMakeLists.txt`.  If you do this, your build will then depend on having a working Python installation (which is why we don't do this).
