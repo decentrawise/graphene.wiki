@@ -25,7 +25,7 @@ Starting the network
 --------------------
 
 Create data dir:
-    programs/network_node/network_node --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
+    programs/graphened/graphened --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
 
 Display producer keys and ID's for copy-pasting:
     programs/genesis_util/get_dev_key "$PREFIX" wit-block-signing-0:101 | python3 -c 'import json; import sys; print("\n".join("""private-key = ["{public_key}", "{private_key}"]""".format(**d) for d in json.load(sys.stdin)))' | sh -c 'cat >> data/gnew/config.ini'
@@ -45,7 +45,7 @@ We need to blow away the previous blockchain so we can rewrite the genesis times
 Open up a new file in a text editor to take some notes.
 Run the block producer node like this:
 
-    programs/network_node/network_node --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
+    programs/graphened/graphened --genesis-timestamp 10 --genesis-json genesis/gnew2.json --enable-stale-production --data-dir data/gnew
 
 You should copy-paste a line like this into your notes:
 
@@ -66,7 +66,7 @@ to overwrite the time in the file with a timestamp after startup.)
 Running the wallet
 ------------------
 
-    programs/cli_wallet/cli_wallet --wallet-file wallet/mywallet.json --server-rpc-endpoint ws://127.0.0.1:8091 -u abc -p xyz --chain-id 58903336bc82c0baa7ad0a0a0e12f4ecaff6a0e3826c4e9fb3b79a5034d69c17
+    programs/wallet/wallet --wallet-file wallet/mywallet.json --server-rpc-endpoint ws://127.0.0.1:8091 -u abc -p xyz --chain-id 58903336bc82c0baa7ad0a0a0e12f4ecaff6a0e3826c4e9fb3b79a5034d69c17
 
     programs/genesis_util/get_dev_key "$PREFIX" active-0
     import_key devacct0 5KAceDNGYcBJrwLMeL5gQ3xjrEB2fy5ajFoEUBmt8nPyF8ruoSi

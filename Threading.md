@@ -60,7 +60,7 @@ Dumps node status to logfile (level INFO) every minute.
 Database thread
 ---------------
 
-The database thread is actually the "main" thread of `network_node`.
+The database thread is actually the "main" thread of `graphened`.
 
 It initializes the database and the configured plugins, opens the database (which can involve replaying), then starts the P2P network thread and possibly websocket API endpoints. After starting everything else, it simply goes to sleep and waits for application shutdown.
 

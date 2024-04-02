@@ -57,7 +57,7 @@ Update submodules and build make file
 
 _Navigate to the producer directory_
 
-    cd ~/graphene/programs/network_node
+    cd ~/graphene/programs/graphened
 
 _Download genesis_ 
 **Path specific for Test 5**
@@ -72,7 +72,7 @@ _Start a new terminal screen_
 _Run the producer node_
 **Current nodes for test 5 (replace for other tests)**
 
-    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"
+    ./graphened --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"
 
 Note: 
 -d parameter is for the directory you want the producer data to be stored
@@ -80,7 +80,7 @@ Note:
 
 If you have problems, you might need to put the whole path for the genesis
 
-    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json ~/graphene/programs/network_node/oct-02-testnet-genesis.json -d test_net_5 -s "104.236.51.238:2001" 
+    ./graphened --rpc-endpoint "127.0.0.1:8090"  --genesis-json ~/graphene/programs/graphened/oct-02-testnet-genesis.json -d test_net_5 -s "104.236.51.238:2001" 
 
 _Detach from screen_
 
@@ -90,14 +90,14 @@ _Extract your wif keys for user and balances_
 
 [How-to-Become-an-Active-Producer](https://github.com/decentrawise/graphene/wiki/How%20to%20Become%20an%20Active%20Producer)
 
-_Navigate to cli_wallet_
+_Navigate to wallet_
 
-    cd ~/graphene/programs/cli_wallet
+    cd ~/graphene/programs/wallet
 
 _Run cli_  
 **Current chain id for test 5**
 
-     ./cli_wallet -w test_wallet  --chain-id c746b258deb5e476601488d8dbb98cf6dcacc2dec857fda58514907257d461c3
+     ./wallet -w test_wallet  --chain-id c746b258deb5e476601488d8dbb98cf6dcacc2dec857fda58514907257d461c3
 
 Note:
 -w is your directory wallet
@@ -122,7 +122,7 @@ _Exit your producer node_
 
 _Restart with parameters to start block producing (block producing needs your producer id and private keys)_ **Current nodes for test 5 (replace for other tests)**
 
-    ./network_node --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"  --producer-id '"1.6.5156"' --private-key '["GPH6JhL..your.signing.key..bc5mWyCvERV3coy","5K..your.secret..a"]'
+    ./graphened --rpc-endpoint "127.0.0.1:8090"  --genesis-json oct-02-testnet-genesis.json -d test_net_5 -s  "104.236.51.238:2001"  --producer-id '"1.6.5156"' --private-key '["GPH6JhL..your.signing.key..bc5mWyCvERV3coy","5K..your.secret..a"]'
 
 _See your producer producing blocks and 
 you can Ctrl A Ctrl D to detach from screen._

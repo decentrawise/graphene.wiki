@@ -6,25 +6,25 @@ own private network.  To do this, launch a block producer node to generate block
 the directory where you cloned `graphene`:
 
 ````
-cd programs/network_node
+cd programs/graphened
 # if you have previously run a block producer node, you may need to remove the old blockchain.
 # at this early stage, new commits often make it impossible to reuse an old database
-#   rm -r network_node_data_dir
-./network_node --rpc-endpoint "127.0.0.1:8090" --enable-stale-production -w \""1.6.0"\" \""1.6.1"\" \""1.6.2"\" \""1.6.3"\" \""1.6.4"\"
+#   rm -r graphened_data_dir
+./graphened --rpc-endpoint "127.0.0.1:8090" --enable-stale-production -w \""1.6.0"\" \""1.6.1"\" \""1.6.2"\" \""1.6.3"\" \""1.6.4"\"
 ````
 The initial genesis state has ten pre-configured delegates (1.6.0-9) that all
 use the same private key to sign their blocks, and the block producer node has the
-private keys for these initial delegates built in..  Launching `network_node` 
+private keys for these initial delegates built in..  Launching `graphened` 
 this way allows you to act as all ten delegates.
 
-Now, in a second window, launch a `cli_wallet` process to interact with the
+Now, in a second window, launch a `wallet` process to interact with the
 network.
 ```
-cd programs/cli_wallet
+cd programs/wallet
 # similarly, if you have previously run a wallet, you may need to wipe out your 
 # old wallet
 #    rm wallet.json
-./cli_wallet
+./wallet
 ```
 Before doing anything with the new wallet, set a password and unlock the
 wallet.  
@@ -119,7 +119,7 @@ will simply be the ten default producers:
 ```
 unlocked >>> get_global_properties
 ...
-  "active_producers": [
+  "block_producers": [
     "1.6.0",
     "1.6.1",
     "1.6.2",
@@ -161,12 +161,12 @@ unlocked >>> create_producer my-account "http://producer.bar.com/" true
 }
 ```
 Our producer is registered, but it can't produce blocks because nobody has voted
-it in.  You can see the current list of active producers with
+it in.  You can see the current list of block producers with
 `get_global_properties`:
 ```
 unlocked >>> get_global_properties
 {
-  "active_producers": [
+  "block_producers": [
     "1.6.0",
     "1.6.1",
     "1.6.2",
@@ -192,11 +192,11 @@ Now we wait until the next maintenance interval.
 voted in.  
 
 Even though it's voted in, it isn't producing any blocks yet because we only
-told the network_node to produce blocks for 1.6.0 - 1.6.9 on the command line,
+told the graphened to produce blocks for 1.6.0 - 1.6.9 on the command line,
 and it doesn't know the private key for the producer.  Get the producer object 
 using `get_producer` and take note of two things.  The `id` is displayed in
 `get_global_properties` when the producer is voted in, and we will need it 
-on the `network_node` command line to produce blocks.  We'll also need the
+on the `graphened` command line to produce blocks.  We'll also need the
 public `signing_key` so we can look up the correspoinding private key.
 
 Once we have that, run `dump_private_keys` which lists the public-key 
@@ -224,9 +224,9 @@ Now we need to re-start the producer, so shut down the wallet (ctrl-d),  and
 shut down the producer (ctrl-c).  Re-launch the producer, now mentioning the new
 producer 1.6.10 and its keypair:
 ```
-./network_node --rpc-endpoint=0.0.0.0:8090 --enable-stale-production --producer-id \""1.6.0"\" \""1.6.1"\" \""1.6.2"\" \""1.6.3"\" \""1.6.4"\"  \""1.6.5"\" \""1.6.6"\" \""1.6.7"\" \""1.6.8"\" \""1.6.9"\"  \""1.6.10"\" --private-key "[\"GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8\", \"5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ\"]"
+./graphened --rpc-endpoint=0.0.0.0:8090 --enable-stale-production --producer-id \""1.6.0"\" \""1.6.1"\" \""1.6.2"\" \""1.6.3"\" \""1.6.4"\"  \""1.6.5"\" \""1.6.6"\" \""1.6.7"\" \""1.6.8"\" \""1.6.9"\"  \""1.6.10"\" --private-key "[\"GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8\", \"5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ\"]"
 ```
-If you monitor the output of the `network_node`, you should see it generate 
+If you monitor the output of the `graphened`, you should see it generate 
 blocks signed by your producer:
 ```
 Producer 1.6.10 production slot has arrived; generating a block now...

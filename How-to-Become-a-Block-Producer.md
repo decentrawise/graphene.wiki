@@ -134,14 +134,14 @@ for the real network later. The genesis block can be downloaded (here)[https://d
 We first run the block producer node without block production and connect it to the P2P
 network with the following command:
 
-    $ programs/network_node/network_node -s 104.200.28.117:61705 --rpc-endpoint 127.0.0.1:8090 --genesis-json aug-14-test-genesis.json
+    $ programs/graphened/graphened -s 104.200.28.117:61705 --rpc-endpoint 127.0.0.1:8090 --genesis-json aug-14-test-genesis.json
 
 The address `104.200.28.117` is one of the public seed nodes.
 
 ### Creating a wallet
-We now open up the cli_wallet and connect to our plain and stupid block producer node:
+We now open up the wallet and connect to our plain and stupid block producer node:
 
-    $ programs/cli_wallet/cli_wallet -s ws://127.0.0.1:8090
+    $ programs/wallet/wallet -s ws://127.0.0.1:8090
 
 First thing to do is setting up a password for the newly created wallet prior to
 importing any private keys:
@@ -200,7 +200,7 @@ will simply be the ten default producers:
 
     unlocked >>> get_global_properties
     ...
-      "active_producers": [
+      "block_producers": [
     "1.6.0",
     "1.6.1",
     "1.6.2",
@@ -243,16 +243,16 @@ it in.  You can see the current list of active producers with
 
     unlocked >>> get_global_properties
     {
-      "active_producers": [
-    "1.6.0",
-    "1.6.1",
-    "1.6.2",
-    "1.6.3",
-    "1.6.4",
-    "1.6.5",
-    "1.6.7",
-    "1.6.8",
-    "1.6.9"
+      "block_producers": [
+        "1.6.0",
+        "1.6.1",
+        "1.6.2",
+        "1.6.3",
+        "1.6.4",
+        "1.6.5",
+        "1.6.7",
+        "1.6.8",
+        "1.6.9"
       ],
       ...
 
@@ -266,7 +266,7 @@ Now we wait until the next maintenance interval.
 
 Get the producer object using `get_producer` and take note of two things. The
 `id` is displayed in `get_global_properties` when the producer is voted in, and
-we will need it on the `network_node` command line to produce blocks.  We'll
+we will need it on the `graphened` command line to produce blocks.  We'll
 also need the public `signing_key` so we can look up the correspoinding private
 key.
 
@@ -300,7 +300,7 @@ Now we need to start the producer, so shut down the wallet (ctrl-d),  and shut
 down the producer (ctrl-c).  Re-launch the producer, now mentioning the new
 producer 1.6.10 and its keypair:
 
-    ./network_node --rpc-endpoint=127.0.0.1:8090 --producer-id '"1.6.10"' --private-key '["GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8", "5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]' --genesis-json aug-14-test-genesis.json -s 104.200.28.117:61705
+    ./graphened --rpc-endpoint=127.0.0.1:8090 --producer-id '"1.6.10"' --private-key '["GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8", "5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]' --genesis-json aug-14-test-genesis.json -s 104.200.28.117:61705
 
 Alternatively, you can also add this line into yout config.ini:
 
@@ -309,7 +309,7 @@ Alternatively, you can also add this line into yout config.ini:
 
 Note: Make sure to use YOUR public/private keys instead of the once given above!
 
-If you monitor the output of the `network_node`, you should see it generate 
+If you monitor the output of the `graphened`, you should see it generate 
 blocks signed by your producer:
 
     Producer 1.6.10 production slot has arrived; generating a block now...

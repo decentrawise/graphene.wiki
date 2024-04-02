@@ -1,8 +1,8 @@
 
-This page shows how the committee account can act using the proposed
+This page shows how the council account can act using the proposed
 transaction system.  Specifically, as an example I'm using the
 creation of Graphene proposal 1.10.21, a proposal to update a
-committee-controlled BitAsset to reduce `maximum_force_settlement_volume`
+council-controlled BitAsset to reduce `maximum_force_settlement_volume`
 for asset `CNY` from 2000 (20%) to 200 (2%).
 
 First check the asset to see what its current configuration is:
@@ -39,7 +39,7 @@ If this was a privatized BitAsset (i.e. a user-issued asset with feed),
 you could simply set the `broadcast` parameter of the above command to
 `true` and be done.
 
-However this is a committee-issued asset, so we have to use a proposed
+However this is a council-issued asset, so we have to use a proposed
 transaction to update it.  To create the proposed transaction, we use
 the transaction builder API.  Create a transaction builder
 transaction with `begin_builder_transaction` command:
@@ -66,5 +66,5 @@ Then set fees, sign and broadcast the transaction:
 Notes:
 
 - `propose_builder_transaction2` modifies builder transaction in place.  It is not idempotent, running it once will get you a proposal to execute the transaction, running it twice will cause you to get a proposal to propose the transaction!
-- Remember to transfer enough to cover the fee to committee account and set review period to at least `committee_proposal_review_period`
+- Remember to transfer enough to cover the fee to council account and set review period to at least `council_proposal_review_period`
 - Much of this could be automated by a better wallet command.

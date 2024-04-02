@@ -58,14 +58,14 @@ set other `cmake` variables, you will have to add those variables
 to the `cmake` line above.
 
 Embedding the genesis copies the entire content of `genesis.json`
-into the `network_node` binary, and additionally copies the chain ID
-into the `cli_wallet` binary.  Embedded genesis allows the following
+into the `graphened` binary, and additionally copies the chain ID
+into the `wallet` binary.  Embedded genesis allows the following
 simplifications to the subsequent instructions:
 
 - You need not specify the `genesis.json` file on the block producer node
 command line, or in the block producer node configuration file.
 
-- You need not specify the chain ID on the `cli_wallet` command line
+- You need not specify the chain ID on the `wallet` command line
 when starting a new wallet.
 
 Embedded genesis is a feature designed to make life easier for
@@ -77,7 +77,7 @@ Creating data directory
 
 We will a new data directory for our producer as follows:
 
-    programs/network_node/network_node --data-dir data/my-blockprod --genesis-json genesis/my-genesis.json --seed-nodes "[]"
+    programs/graphened/graphened --data-dir data/my-blockprod --genesis-json genesis/my-genesis.json --seed-nodes "[]"
 
 The `data/my-blockprod` directory does not exist, it will be created
 by the block producer node.
@@ -121,19 +121,19 @@ and set the following settings, uncommenting them if necessary:
     producer-id = "1.6.10"
     producer-id = "1.6.11"
 
-This authorizes the `network_node` to produce blocks on behalf of the
+This authorizes the `graphened` to produce blocks on behalf of the
 listed `producer-id`'s, and specifies the private key needed to sign
 those blocks.  Normally each producer would be on a different node, but
 for the purposes of this testnet, we will start out with all producers
 signing blocks on a single node.
 
-Now run `network_node` again:
+Now run `graphened` again:
 
-    programs/network_node/network_node --data-dir data/my-blockprod --enable-stale-production --seed-nodes "[]"
+    programs/graphened/graphened --data-dir data/my-blockprod --enable-stale-production --seed-nodes "[]"
 
 Note that we need not specify `genesis.json` on the command line, since
 we now specify it in the config file.  The `--enable-stale-production`
-flag tells the `network_node` to produce on a chain with zero blocks or
+flag tells the `graphened` to produce on a chain with zero blocks or
 very old blocks.  We specify the `--enable-stale-production` parameter
 on the command line as we will not normally need it (although it can
 also be specified in the config file).
@@ -165,11 +165,11 @@ In order to create a wallet, you must specify a chain ID and server.
 With the block producer node's default access control settings, a blank
 username and password will suffice:
 
-    programs/cli_wallet/cli_wallet --wallet-file my-wallet.json --chain-id cf307110d029cb882d126bf0488dc4864772f68d9888d86b458d16e6c36aa74b --server-rpc-endpoint ws://127.0.0.1:11011 -u '' -p ''
+    programs/wallet/wallet --wallet-file my-wallet.json --chain-id cf307110d029cb882d126bf0488dc4864772f68d9888d86b458d16e6c36aa74b --server-rpc-endpoint ws://127.0.0.1:11011 -u '' -p ''
 
 Note, since the genesis timestamp will likely be different, your chain
 ID will be different!  Instead of `cf3071110...` you should use the
-chain ID reported by your `network_node`.  (See TODO:link for
+chain ID reported by your `graphened`.  (See TODO:link for
 instructions.)
 
 Before continuing, we should set a password.  This password is used
@@ -216,43 +216,43 @@ The `get_private_key` command allows us to obtain the public key corresponding t
 
     get_private_key GPH6viEhYCQr8xKP3Vj8wfHh6WfZeJK7H9uhLPDYWLGCRSj5kHQZM
 
-Creating committee members
+Creating council delegates
 --------------------------
 
-    create_account_with_brain_key com0 com0 nathan nathan true
-    create_account_with_brain_key com1 com1 nathan nathan true
-    create_account_with_brain_key com2 com2 nathan nathan true
-    create_account_with_brain_key com3 com3 nathan nathan true
-    create_account_with_brain_key com4 com4 nathan nathan true
-    create_account_with_brain_key com5 com5 nathan nathan true
-    create_account_with_brain_key com6 com6 nathan nathan true
-    transfer nathan com0 100000 CORE "some cash" true
-    transfer nathan com1 100000 CORE "some cash" true
-    transfer nathan com2 100000 CORE "some cash" true
-    transfer nathan com3 100000 CORE "some cash" true
-    transfer nathan com4 100000 CORE "some cash" true
-    transfer nathan com5 100000 CORE "some cash" true
-    transfer nathan com6 100000 CORE "some cash" true
-    upgrade_account com0 true
-    upgrade_account com1 true
-    upgrade_account com2 true
-    upgrade_account com3 true
-    upgrade_account com4 true
-    upgrade_account com5 true
-    upgrade_account com6 true
-    create_committee_member com0 "http://www.com0" true
-    create_committee_member com1 "http://www.com1" true
-    create_committee_member com2 "http://www.com2" true
-    create_committee_member com3 "http://www.com3" true
-    create_committee_member com4 "http://www.com4" true
-    create_committee_member com5 "http://www.com5" true
-    create_committee_member com6 "http://www.com6" true
-    vote_for_committee_member nathan com0 true true
-    vote_for_committee_member nathan com1 true true
-    vote_for_committee_member nathan com2 true true
-    vote_for_committee_member nathan com3 true true
-    vote_for_committee_member nathan com4 true true
-    vote_for_committee_member nathan com5 true true
-    vote_for_committee_member nathan com6 true true
+    create_account_with_brain_key del0 del0 nathan nathan true
+    create_account_with_brain_key del1 del1 nathan nathan true
+    create_account_with_brain_key del2 del2 nathan nathan true
+    create_account_with_brain_key del3 del3 nathan nathan true
+    create_account_with_brain_key del4 del4 nathan nathan true
+    create_account_with_brain_key del5 del5 nathan nathan true
+    create_account_with_brain_key del6 del6 nathan nathan true
+    transfer nathan del0 100000 CORE "some cash" true
+    transfer nathan del1 100000 CORE "some cash" true
+    transfer nathan del2 100000 CORE "some cash" true
+    transfer nathan del3 100000 CORE "some cash" true
+    transfer nathan del4 100000 CORE "some cash" true
+    transfer nathan del5 100000 CORE "some cash" true
+    transfer nathan del6 100000 CORE "some cash" true
+    upgrade_account del0 true
+    upgrade_account del1 true
+    upgrade_account del2 true
+    upgrade_account del3 true
+    upgrade_account del4 true
+    upgrade_account del5 true
+    upgrade_account del6 true
+    create_delegate del0 "http://www.del0" true
+    create_delegate del1 "http://www.del1" true
+    create_delegate del2 "http://www.del2" true
+    create_delegate del3 "http://www.del3" true
+    create_delegate del4 "http://www.del4" true
+    create_delegate del5 "http://www.del5" true
+    create_delegate del6 "http://www.del6" true
+    vote_for_delegate nathan del0 true true
+    vote_for_delegate nathan del1 true true
+    vote_for_delegate nathan del2 true true
+    vote_for_delegate nathan del3 true true
+    vote_for_delegate nathan del4 true true
+    vote_for_delegate nathan del5 true true
+    vote_for_delegate nathan del6 true true
 
-    propose_parameter_change com0 {"block_interval" : 6} true
+    propose_parameter_change del0 {"block_interval" : 6} true

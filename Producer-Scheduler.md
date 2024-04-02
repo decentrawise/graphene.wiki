@@ -1,6 +1,6 @@
 
 Turn/Token producer scheduling algorithm
----------------------------------------
+----------------------------------------
 
 The algorithm which determines the order of producers is referred
 to as the *producer scheduling algorithm*.
@@ -69,7 +69,7 @@ the scheduler needs to be run.  If fewer than `num_producers` are
 scheduled, the scheduler will run until `2*num_producers` are scheduled.
 A block in which the scheduler runs is called a *scheduling block*.
 
-Changes in the set of active producers do not modify the existing
+Changes in the set of block producers do not modify the existing
 schedule.  Rather, they will be incorporated into new schedule entries
 when the scheduler runs in the next scheduling block.  Thus, a producer
 that has lost an election may still produce 1-2 blocks.  Such a producer

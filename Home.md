@@ -51,7 +51,7 @@ cmake -DOPENSSL_ROOT_DIR=/usr/local/openssl-1.1 ..
 * [[Producer Scheduler]]
 * [[General API|API]]
 * [[Websocket Subscriptions]]
-* [[Howto Propose Committee Actions]]
+* [[Howto Propose Council Actions]]
 
 ### Contributing
 * [[Contribution Guide]]
@@ -66,5 +66,5 @@ cmake -DOPENSSL_ROOT_DIR=/usr/local/openssl-1.1 ..
 * [[Monitoring Accounts]]
 
 ### Block Producers
-* [[How to Become an Active Producer]]
+* [[How to Become a Block Producer]]
 * [[How to Setup a Testnet Node]]

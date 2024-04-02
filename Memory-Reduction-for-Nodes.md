@@ -1,9 +1,9 @@
-The Graphene blockchain is big and Graphene technology stores all the data into RAM at chain replay. Currently(2017-09-04) a full node requires 40GB of RAM. Most of the time a full node with everything loaded is not needed and expensive due to the amount of memory the machine need to have available. RAM usage can be reduced significantly by using `network_node` executable options.
+The Graphene blockchain is big and Graphene technology stores all the data into RAM at chain replay. Currently(2017-09-04) a full node requires 40GB of RAM. Most of the time a full node with everything loaded is not needed and expensive due to the amount of memory the machine need to have available. RAM usage can be reduced significantly by using `graphened` executable options.
 
 Here are the 4 new options you can use to reduce RAM:
 
 ```
-programs/network_node/network_node --help
+programs/graphened/graphened --help
 ...
   --plugins arg                         Space-separated list of plugins to 
                                         activate
@@ -33,7 +33,7 @@ By default, if the plugin parameter is not present in the command line startup t
 You can launch a node only with the producer plugin activated like the following if you are after just validating blocks:
 
 `
-programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --plugins "producer"
+programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --plugins "producer"
 `
 
 ## --track-account
@@ -45,13 +45,13 @@ Suppose you have an application wallet or something that is only interested in t
 In order to track the history only for just one account you may start the node as:
 
 `
-programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --track-account "\"1.2.282\""
+programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --track-account "\"1.2.282\""
 `
 
 To track multiple accounts:
 
 `
-programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --track-account "\"1.2.282\"" "\"1.2.24484\"" "\"1.2.2058\""
+programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --track-account "\"1.2.282\"" "\"1.2.24484\"" "\"1.2.2058\""
 `
 
 ## --max-ops-per-account
@@ -67,7 +67,7 @@ By limiting the number of operations per account to 1000 the blockchain decrease
 Reduce the number of operations for each account that the node will save in the blockchain to 100 by starting with:
 
 `
-programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 100
+programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 100
 `
 
 ### --partial-operations 
@@ -76,7 +76,7 @@ Remove operation history objects.
 
 Graphene stores operations in 2 different objects, the 2.9.X and the 1.11.X. they are not exactly the same but if you are removing ops with `--track-account` or `--max-ops-per-account` it makes sense that you also add this option to reduce memory usage even more.
 
-`programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 100 --partial-operations true`
+`programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 100 --partial-operations true`
 
 ## Combinations
 
@@ -84,7 +84,7 @@ Combinations that make sense are all valid and can be used to suit your needs.
 
 I personally start my nodes with 1000 ops per account and partial operations:
 
-`programs/network_node/network_node --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 1000 --partial-operations true`
+`programs/graphened/graphened --data-dir data/my-blockprod --rpc-endpoint "127.0.0.1:8090" --max-ops-per-account 1000 --partial-operations true`
 
 This will allow me to run the node with less than 5 gigs(4.820492G) (on 2017-09-04):
 

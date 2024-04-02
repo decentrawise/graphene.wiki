@@ -1,4 +1,4 @@
-## Steps performed during application (`network_node`) startup:
+## Steps performed during application (`graphened`) startup:
 
 1. Create `application`
 

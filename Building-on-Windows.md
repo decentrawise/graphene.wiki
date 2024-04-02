@@ -92,5 +92,5 @@ git submodule update --init --recursive
 cmake -G "Visual Studio 16 2019" -A x64 -DBOOST_ROOT=c:\Development\cpp\boost169 -DCURL_STATICLIB=ON -DCURL_LIBRARY="C:\Program Files\CURL\lib\libcurl_imp.lib" -DCURL_INCLUDE_DIR="C:\Program Files\CURL\include" -DOPENSSL_CONF_SOURCE="C:\Program Files\Common Files\SSL\openssl.cnf"
 cmake --build . --target install --config Release
 ```
-Upon success, you will have the applications compiled. You can find the application "network_node" at `c:\Development\cpp\graphene\programs\network_node\network_node.exe`. The application "cli_wallet" can be found at `c:\Development\cpp\graphene\programs\cli_wallet\cli_wallet.exe`.
+Upon success, you will have the applications compiled. You can find the application "graphened" at `c:\Development\cpp\graphene\programs\graphened\graphened.exe`. The application "wallet" can be found at `c:\Development\cpp\graphene\programs\wallet\wallet.exe`.
 

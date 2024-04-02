@@ -100,7 +100,7 @@ make
 
 Start node with elasticsearch plugins enabled with default options. Make sure ES is running in localhost:9200
 
-`./programs/network_node/network_node --plugins "elasticsearch es_objects"`
+`./programs/graphened/graphened --plugins "elasticsearch es_objects"`
 
 ### Checking if is working
 
