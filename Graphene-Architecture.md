@@ -22,11 +22,11 @@ The base property in Graphene core consists of:
 
 - Accounts
 - Core asset
-- UIA's
+- User Assets
 
 Derived property in Graphene core consists of:
 
-- BitAssets
+- Secured Assets
 - Bonds
 - Options
 
@@ -41,11 +41,11 @@ must post *collateral* which is used to perform settlement.  The party which pos
 
 | Contract type | Long name     | Long fungible? | Long transferrable? | Short name       | Short fungible? | Short transferrable? |
 | ------------- | ------------- | -------------- | ------------------- | ---------------- | --------------- | -------------------- |
-| BitAsset      | Long holder   | Yes            | Yes                 | Short holder     | No              | No                   |
+| Secured Asset | Long holder   | Yes            | Yes                 | Short holder     | No              | No                   |
 | Bond          | Lender        | No             | Yes                 | Borrower         | No              | Yes                  |
 | Option        | Option holder | ?              | Yes                 | Option writer    | ?               | Yes                  |
 
-A word about the rationale for short BitAssets not being transferrable:  There is little technical obstacle to making short positions transferrable.
+A word about the rationale for short Secured Assets not being transferrable:  There is little technical obstacle to making short positions transferrable.
 However, if Alice is a weakly collateralized short seeking to exit, and Bob is a new short seeking to enter at high leverage, Alice and Bob both
 have incentive for her to sell her position to him.  It is desirable to force Alice to cover and force Bob to short at the minimum initial leverage,
 to re-capitalize shorts over time.
@@ -61,7 +61,7 @@ Differences from Graphene
 
 - Fill-or-kill orders.  TODO:  How do these work?
 
-- BitAssets 3.0.  TODO:  Turn forum posts, etc. into detailed spec including examples.
+- Secured Assets 3.0.  TODO:  Turn forum posts, etc. into detailed spec including examples.
 
 - TaPoS.  TODO:  Explain this.
 

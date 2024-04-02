@@ -2,7 +2,7 @@
 This page shows how the council account can act using the proposed
 transaction system.  Specifically, as an example I'm using the
 creation of Graphene proposal 1.10.21, a proposal to update a
-council-controlled BitAsset to reduce `maximum_force_settlement_volume`
+council-controlled SecAsset to reduce `maximum_force_settlement_volume`
 for asset `CNY` from 2000 (20%) to 200 (2%).
 
 First check the asset to see what its current configuration is:
@@ -10,10 +10,10 @@ First check the asset to see what its current configuration is:
     >>> get_asset CNY
     {
       ...
-      "bitasset_data_id": "2.4.13"
+      "secasset_data_id": "2.4.13"
     }
 
-Then check its bitasset object to get the currently active options:
+Then check its secasset object to get the currently active options:
 
     >>> get_object 2.4.13
     {
@@ -30,12 +30,12 @@ Then check its bitasset object to get the currently active options:
       ...
     }
 
-Then do `update_bitasset` to update the options.  Note we copy-paste
+Then do `update_secasset` to update the options.  Note we copy-paste
 other fields from above; there is no way to selectively update only one field.
 
-    >>> update_bitasset "CNY" {"feed_lifetime_sec" : 86400, "minimum_feeds" : 7, "force_settlement_delay_sec" : 86400, "force_settlement_offset_percent" : 0, "maximum_force_settlement_volume" : 200, "short_backing_asset" : "1.3.0", "extensions" : []} false
+    >>> update_secasset "CNY" {"feed_lifetime_sec" : 86400, "minimum_feeds" : 7, "force_settlement_delay_sec" : 86400, "force_settlement_offset_percent" : 0, "maximum_force_settlement_volume" : 200, "short_backing_asset" : "1.3.0", "extensions" : []} false
 
-If this was a privatized BitAsset (i.e. a user-issued asset with feed),
+If this was a privatized Secured Asset (i.e. a user asset with feed),
 you could simply set the `broadcast` parameter of the above command to
 `true` and be done.
 

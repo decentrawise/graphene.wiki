@@ -149,7 +149,7 @@ You can also check your indexes with:
 
 ```
 $ curl -X GET 'http://localhost:9200/_cat/indices'
-yellow open objects-bitasset  CyYgodyOS3OzPCC9ED6K_Q 1 1    33   0  73.4kb  73.4kb
+yellow open objects-secasset  CyYgodyOS3OzPCC9ED6K_Q 1 1    33   0  73.4kb  73.4kb
 yellow open objects-balance   TCWc24MDSPG2PwxTGSLbNQ 1 1  1760   0 256.1kb 256.1kb
 yellow open objects-asset     4TkUeOdwRnSeDUtqOs3B2g 1 1   457   0 171.5kb 171.5kb
 yellow open objects-account   Tv-7TI_rTLSMqrDEj3FGYw 1 1 95405 652  75.5mb  75.5mb
@@ -184,7 +184,7 @@ Options for the `es_objects` plugins are:
 - `es-objects-assets` - Store asset objects, on by default.
 - `es-objects-balances` - Store balances objects, on by default.
 - `es-objects-limit-orders` - Store limit order objects, off by default.
-- `es-objects-asset-bitasset` - Store feed data, on by default.
+- `es-objects-asset-secasset` - Store feed data, on by default.
 - `es-objects-index-prefix` - Add a prefix to the index, default: objects-
 - `es-objects-keep-only-current` - Keep only current state of the objects, if enabled will save all the object changes as different database entries.
 - `es-objects-start-es-after-block` - Start doing ES job after block. Useful for synchronization after a crash.
